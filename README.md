@@ -2,6 +2,7 @@
 
 This is the official website for Shrike Publishing, a tabletop role-playing game company. Built with Nuxt 4, deployed to Vercel, with content editing via Nuxt Studio.
 
+[![CI](https://github.com/alliecatowo/shrike-publishing/actions/workflows/ci.yml/badge.svg)](https://github.com/alliecatowo/shrike-publishing/actions/workflows/ci.yml)
 [![Made with Nuxt](https://img.shields.io/badge/Made%20with-Nuxt-00DC82?style=for-the-badge&logo=nuxt.js)](https://nuxt.com)
 [![Vue.js](https://img.shields.io/badge/Vue.js-3-4FC08D?style=for-the-badge&logo=vue.js)](https://vuejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
