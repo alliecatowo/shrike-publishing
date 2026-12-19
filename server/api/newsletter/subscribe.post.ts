@@ -22,9 +22,12 @@ export default defineEventHandler(async (event) => {
 
   try {
     // Add contact to Loops
-    const response = await loops.createContact(email, {
-      source: 'website',
-      subscribed: true
+    const response = await loops.createContact({
+      email,
+      properties: {
+        source: 'website',
+        subscribed: true
+      }
     })
 
     return {
@@ -36,8 +39,9 @@ export default defineEventHandler(async (event) => {
     console.error('Loops API error:', error)
 
     // Handle duplicate email gracefully
-    const errorObj = error as { message?: string; status?: number }
-    if (errorObj.message?.includes('already exists') || errorObj.status === 409) {
+    // loops v7 APIError exposes the HTTP status as statusCode
+    const errorObj = error as { message?: string; statusCode?: number }
+    if (errorObj.message?.includes('already exists') || errorObj.statusCode === 409) {
       return {
         success: true,
         message: 'You are already subscribed!'
@@ -45,7 +49,7 @@ export default defineEventHandler(async (event) => {
     }
 
     throw createError({
-      statusCode: errorObj.status || 500,
+      statusCode: errorObj.statusCode || 500,
       message: errorObj.message || 'Failed to subscribe. Please try again later.'
     })
   }
